@@ -18,3 +18,13 @@
 - Errors: entered a .pyc path instead of the PDF
 - Fixes: used data/paper1.pdf
 - Next: embeddings and similarity search
+
+
+## Day 3 - 28 Dec 2026
+- Built: dense vector search (all-MiniLM-L6-v2), reference chunk filter
+- Files: app/embedder.py, app/chunker.py, main.py, requirements.txt
+- Tested: 3 questions; unrelated question scored 0.06 or lower
+- Problem: reference entries appeared in top 3 results
+- Fix: skip chunks with 2+ reference markers (88 to 82 chunks)
+- Limitation: rule-based filter, checked on one paper only
+- Next: BM25 keyword search
