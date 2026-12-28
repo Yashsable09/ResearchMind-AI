@@ -2,4 +2,6 @@
 An agentic RAG research assistant for PDF papers.
 
 ## Status
-Day 1: PDF text extraction
+- [x] PDF text extraction
+- [x] Text cleaning and chunking
+- [ ] Embeddings and search
