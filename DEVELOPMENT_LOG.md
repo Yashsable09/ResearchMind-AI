@@ -28,3 +28,11 @@
 - Fix: skip chunks with 2+ reference markers (88 to 82 chunks)
 - Limitation: rule-based filter, checked on one paper only
 - Next: BM25 keyword search
+
+
+## Day 4 - 30 Dec 2026
+- Built: BM25 keyword search, shown beside dense search
+- Files: app/bm25_search.py, main.py, requirements.txt
+- Tested: 3 questions on paper1.pdf
+- Result: both ranked p8-c5 first for "monoculture risk"; top 3 did not overlap for financial stability
+- Next: hybrid search with RRF
