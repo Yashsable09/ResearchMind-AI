@@ -15,3 +15,7 @@ An agentic RAG research assistant for PDF papers.
 - [x] Dense vector search
 - [x] BM25 keyword search
 - [ ] Hybrid search (RRF)
+
+- [x] BM25 keyword search
+- [x] Hybrid search (RRF)
+- [ ] Reranking

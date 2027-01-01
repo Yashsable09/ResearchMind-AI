@@ -3,6 +3,7 @@ from pathlib import Path
 from app.bm25_search import bm25_search, build_bm25
 from app.chunker import chunk_pages
 from app.embedder import embed_texts, search
+from app.hybrid import rrf_fuse
 from app.pdf_loader import extract_pages
 from app.text_cleaner import clean_pages
 
@@ -23,15 +24,9 @@ else:
         if not question:
             break
 
-        results = {
-            "DENSE": search(question, chunks, embeddings),
-            "BM25": bm25_search(question, chunks, bm25),
-        }
+        dense = search(question, chunks, embeddings, top_k=10)
+        keyword = bm25_search(question, chunks, bm25, top_k=10)
 
-        for name, found in results.items():
-            print(f"\n===== {name} =====")
-            if not found:
-                print("No matches")
-            for chunk, score in found:
-                print(f"\n--- {chunk['id']} | score {score:.2f} ---")
-                print(chunk["text"][:200])
+        for chunk, score in rrf_fuse([dense, keyword]):
+            print(f"\n--- {chunk['id']} | RRF {score:.4f} ---")
+            print(chunk["text"][:200])

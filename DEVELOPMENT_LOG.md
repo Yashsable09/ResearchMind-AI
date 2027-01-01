@@ -36,3 +36,10 @@
 - Tested: 3 questions on paper1.pdf
 - Result: both ranked p8-c5 first for "monoculture risk"; top 3 did not overlap for financial stability
 - Next: hybrid search with RRF
+
+## Day 5 - 1 Jan 2027
+- Built: hybrid search using Reciprocal Rank Fusion
+- Files: app/hybrid.py, main.py
+- Tested: monoculture and financial stability questions
+- Result: correct definition ranked first; general page 6 chunks ranked above p8-c5 for stability
+- Next: cross-encoder reranking
